@@ -1,9 +1,9 @@
 import './home.css';
-import Header from '../../component/header/header';
+import Header from '../../component/header/header.jsx';
 const Home =()=>{
   return(
     <div className="home">
-        <Header/>
+       <Header/>
     </div>
   )
 }

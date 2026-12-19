@@ -1,5 +1,96 @@
 .header{
-    width: 100%;
-    height: 10%;
-    background-color: aliceblue;
+    margin: auto;
+    width: 98%;
+    height: 13%;
+    background-color: rgba(9, 9, 9, 0.205);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    .headerContainer{
+      width: 100%;
+      height: 100%;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+        .headerContainerLogoSection{
+            width: 10%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            .theLogo{
+                margin-left: 5px;
+                width: 30px;
+                height: 30px;
+            }
+            .theNameOfLogo{
+                font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                font-size: 28px;
+                font-weight: 700;
+                color: aliceblue;
+            }
+        }
+        .headerContainerMenuSection{
+            width: 56%;
+            height: 70%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            .listItems{
+                padding: 7px 15px;
+                border-radius: 20px;
+                cursor:pointer;
+                transition: .4s ease-in;
+                &:hover{
+                 background-color: #52ABFF;
+                }
+                h3{
+                    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                    font-size: 18px;
+                    font-weight: 700;
+                    color: aliceblue;
+                }
+            }
+            .listItems.activated{
+              background-color: #52ABFF;
+            }
+        }
+        .headerContainerSearchSection{
+            width: 17%;
+            height: 40%;
+            display: flex;
+            align-items: center;
+            border-radius: 25px;
+            border: 1px solid #ffffff6b;
+            background-color: #8d86862f;
+            padding-left: 10px;
+            .searchBox{
+                width: 80%;
+                height: 70%;
+                border: none;
+                background-color: transparent;
+                outline: none;
+                &::placeholder{
+                    padding-left: 10px;
+                    color: #ffffffde;
+                }
+            }
+        }
+        .headerContainerProfileSection{
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #52ABFF;
+            border-radius: 50%;
+            h2{
+                font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                font-size: 28px;
+                font-weight: 700;
+                color: aliceblue;
+            }
+        }
+
+    }
 }
