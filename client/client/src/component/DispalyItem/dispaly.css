@@ -19,6 +19,13 @@
     }
     .displayContentRight{
      flex: 12;
+     padding-left: 50px;
+     .displayContentRightUpper{
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+     }
     }
 
 }
