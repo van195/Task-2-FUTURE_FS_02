@@ -1,0 +1,24 @@
+.displayItems{
+    width: 100%;
+    height: 83%;
+    background-color: transparent;
+    display: flex;
+    .displayContentLeft{
+     flex: 1;
+     background-color: transparent;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 30px;
+     padding-top: 50px;
+     box-shadow: 3px -1px 2px #ffffff1b;
+     .glassIconsBtn{
+        background-color: transparent;
+        border: none;
+     }
+    }
+    .displayContentRight{
+     flex: 12;
+    }
+
+}
