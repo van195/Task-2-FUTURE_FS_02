@@ -1,5 +1,14 @@
 .home{
+    overflow-x: hidden;
     width: 100vw;
     height: 100vh;
     background: linear-gradient(180deg, #020202,rgb(31, 48, 108),#000000);
+    &::-webkit-scrollbar{
+        width: 4px;
+        background: linear-gradient(180deg, #020202,rgb(31, 48, 108),#000000);
+    }
+    &::-webkit-scrollbar-thumb{
+        background:#ffffff89;
+        border-radius: 20px;
+    }
 }

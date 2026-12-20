@@ -2,6 +2,7 @@ import './dispaly.css';
 import GlassButton from '../glassButton/glassButton';
 import {Share2,Upload,Settings,ChartNoAxesCombined,Sparkles,Sprout,CircleDollarSign,Zap,DatabaseZap} from 'lucide-react';
 import StatusBar from '../statusBar/statusBar';
+import Charts from '../charts/charts';
 const DisplayItems = ()=>{
     return(
         <div className="displayItems">
@@ -21,7 +22,6 @@ const DisplayItems = ()=>{
                 <button className="glassIconsBtn">
                     <GlassButton content='share' name={<Settings size={16} style={{color:'#ffffffa8',fontSize:'10px'}}/>}/>
                 </button>
-                
             </div>
             <div className="displayContentRight">
                  <div className="displayContentRightUpper">
@@ -31,7 +31,12 @@ const DisplayItems = ()=>{
                   <StatusBar name='Win Viscosity' icon={<DatabaseZap size={16} style={{color:'#fff'}} />} value='18%' percent='78' content='Lorem ipsum dolor sit amet, consecte' />
                  </div>
                  <div className="displayContentRightLower">
-
+                     <div className="displayContentRightLowerLeft">
+                        <Charts/>
+                     </div>
+                     <div className="displayContentRightLowerRight">
+                         
+                     </div>
                  </div>
             </div>
         </div>
