@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './header.css';
 import {Search} from 'lucide-react'
 const Header = ()=>{
@@ -10,10 +11,14 @@ const Header = ()=>{
             </div>
             <div className="headerContainerMenuSection">
               <div className="listItems activated">
-                <h3>Dashboard</h3>
+                <Link to='/' style={{textDecoration:'none'}}>
+                 <h3>Dashboard</h3>
+                </Link>
               </div>
               <div className="listItems">
-                <h3>Lead</h3>
+                <Link to='/lead'>
+                 <h3>Lead</h3>
+                </Link>
               </div>
               <div className="listItems">
                 <h3>Deals</h3>
