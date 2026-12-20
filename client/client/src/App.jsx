@@ -5,6 +5,7 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import { BrowserRouter,Routes,Route } from 'react-router-dom'
 import Home from './page/home/home'
+import SignUp from './page/signUp/signUp'
 
 function App() {
 
@@ -12,6 +13,7 @@ function App() {
    <BrowserRouter>
      <Routes>
        <Route path='/' element={<Home/>} />
+       <Route path='/sign' element={<SignUp/>} />
      </Routes>
    </BrowserRouter>
   )
