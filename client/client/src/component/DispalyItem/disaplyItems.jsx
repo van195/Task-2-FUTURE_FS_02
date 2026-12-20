@@ -3,6 +3,7 @@ import GlassButton from '../glassButton/glassButton';
 import {Share2,Upload,Settings,ChartNoAxesCombined,Sparkles,Sprout,CircleDollarSign,Zap,DatabaseZap} from 'lucide-react';
 import StatusBar from '../statusBar/statusBar';
 import Charts from '../charts/charts';
+import Performance from '../performance/performance';
 const DisplayItems = ()=>{
     return(
         <div className="displayItems">
@@ -35,7 +36,7 @@ const DisplayItems = ()=>{
                         <Charts/>
                      </div>
                      <div className="displayContentRightLowerRight">
-                         
+                         <Performance/>
                      </div>
                  </div>
             </div>
