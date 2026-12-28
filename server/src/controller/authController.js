@@ -1,6 +1,7 @@
 import {userSchema} from '../models/User.js';
 import validator from 'validator';
 import bcrypt from 'bcryptjs';
+import generateToken from '../utiles/TokenGeneration.js';
 export const CreateUser = async(req,res)=>{
 
   const {FName,LName,Email,Password}=req.body;
@@ -19,8 +20,13 @@ export const CreateUser = async(req,res)=>{
         LName,
         Email,
         Password:hash
+    });
+    const TokenCreation = generateToken(create);
+    res.status(201).json({
+      message:'created',
+      TokenCreation,
+      userName : create.FName
     })
-    res.status(201).json('created')
   } catch (error) {
     res.status(500).json(error);
   }
@@ -40,8 +46,14 @@ export const logIn = async(req,res)=>{
     if(!isPasswordMatch) {
       res.status(404).json('not found')
     }
-    res.status(200).json('logged in');
+    const TokenCreation = generateToken(user);
+    res.status(201).json({
+      message:'logged in',
+      TokenCreation,
+      userName : user.FName
+    })
   } catch (error) {
+    console.log(error)
     res.status(500).json(error);
   }
 }
