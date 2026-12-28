@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import './header.css';
+import { NavLink } from 'react-router-dom';
 import {Search} from 'lucide-react'
 const Header = ()=>{
   return(
@@ -10,15 +10,15 @@ const Header = ()=>{
               <h4 className='theNameOfLogo'>Sona</h4>
             </div>
             <div className="headerContainerMenuSection">
-              <div className="listItems activated">
-                <Link to='/' style={{textDecoration:'none'}}>
+              <div className="listItems">
+                <NavLink to='/' >
                  <h3>Dashboard</h3>
-                </Link>
+                </NavLink>
               </div>
               <div className="listItems">
-                <Link to='/lead'>
+                <NavLink to='/lead'>
                  <h3>Lead</h3>
-                </Link>
+                </NavLink>
               </div>
               <div className="listItems">
                 <h3>Deals</h3>

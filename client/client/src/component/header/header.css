@@ -44,6 +44,10 @@
                 &:hover{
                  background-color: #52ABFF;
                 }
+                &.active {
+                    background-color: #429ff0;
+                    box-shadow: 0 4px 15px rgba(66, 159, 240, 0.2);
+                }
                 h3{
                     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
                     font-size: 18px;
@@ -51,9 +55,15 @@
                     color: aliceblue;
                 }
             }
-            .listItems.activated{
+            /*.listItems.activated{
               background-color: #52ABFF;
-            }
+              .listItems a.active {
+                  color: white;
+                  background: #429ff0;
+                  font-weight: 600;
+                  box-shadow: 0 4px 15px rgba(66, 159, 240, 0.2);
+              }
+            }*/
         }
         .headerContainerSearchSection{
             width: 17%;
