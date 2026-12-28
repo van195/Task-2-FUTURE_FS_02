@@ -1,12 +1,12 @@
 import { DataTypes } from "sequelize"
-import sequelize from "../config/db"
-import { FollowUp } from "./FollowUp.js";
+import sequelize from "../config/db.js"
 
 export const LeadSchema = sequelize.define('leadSchema',
     {
         Id:{
             type:DataTypes.INTEGER,
-            primaryKey:true
+            primaryKey:true,
+            autoIncrement: true
         },
         Name:{
             type:DataTypes.STRING,
@@ -44,10 +44,3 @@ export const LeadSchema = sequelize.define('leadSchema',
         
     }
 );
-LeadSchema.hasMany(FollowUp, {
-    foreignKey: 'LeadId'
-});
-
-FollowUp.belongsTo(LeadSchema, {
-    foreignKey: 'LeadId'
-});

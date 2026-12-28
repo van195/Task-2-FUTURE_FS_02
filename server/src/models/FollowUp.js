@@ -5,14 +5,15 @@ export const FollowUp = sequelize.define('followUp',
     {
         Id:{
             type:DataTypes.INTEGER,
-            primaryKey:true
+            primaryKey:true,
+            autoIncrement: true
         },
         LeadId:{
             type:DataTypes.INTEGER,
             allowNull:false
         },
         UserId:{
-            type:DataTypes.STRING,
+            type:DataTypes.INTEGER,
             allowNull:false
         },
         Note:{
@@ -43,10 +44,3 @@ export const FollowUp = sequelize.define('followUp',
         
     }
 );
-userSchema.hasMany(FollowUp, {
-    foreignKey: 'UserId'
-});
-
-FollowUp.belongsTo(userSchema, {
-    foreignKey: 'UserId'
-});

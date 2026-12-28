@@ -6,7 +6,9 @@ export const userSchema = sequelize.define('userSchema',
     {
         Id:{
             type:DataTypes.INTEGER,
-            primaryKey:true
+            primaryKey:true,
+            autoIncrement: true
+
         },
         FName:{
             type:DataTypes.STRING,
@@ -25,15 +27,8 @@ export const userSchema = sequelize.define('userSchema',
             allowNull:false
         },
         Role:{
-            type:DataTypes.ENUM('Admin,Staff'),
+            type:DataTypes.ENUM('Admin','Staff'),
             defaultValue:'Admin'
         }
     }
 );
-userSchema.hasMany(LeadSchema, {
-    foreignKey: 'AssignedTo'
-});
-
-LeadSchema.belongsTo(userSchema, {
-    foreignKey: 'AssignedTo'
-});
