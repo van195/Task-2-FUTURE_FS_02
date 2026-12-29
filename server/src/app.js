@@ -1,6 +1,7 @@
 import express from 'express'
 import RouterUser from './routes/authRouter.js';
 import RouterLeads from './routes/leadRouter.js';
+import RouterFollowLead from './routes/followLeadRouter.js';
 import helmet from 'helmet';
 import cors from 'cors';
 
@@ -15,3 +16,4 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/user',RouterUser);
 app.use('/api/lead',RouterLeads);
+app.use('/api/followUpLead',RouterFollowLead);
