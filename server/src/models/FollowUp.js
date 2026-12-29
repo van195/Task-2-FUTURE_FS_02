@@ -19,27 +19,6 @@ export const FollowUp = sequelize.define('followUp',
         Note:{
             type:DataTypes.TEXT,
             allowNull:false
-        },
-        Company:{
-            type:DataTypes.STRING,
-            allowNull:true
-        },
-        Subject:{
-            type:DataTypes.STRING,
-            allowNull:false
-        },
-        Message:{
-            type:DataTypes.STRING,
-            allowNull:false
-        },
-        Status:{
-            type:DataTypes.STRING,
-            allowNull:false
-        },
-        AssignedTo:{
-            type:DataTypes.ENUM('new','contacted','converted'),
-            defaultValue:'new',
-            allowNull:false
         }
         
     }

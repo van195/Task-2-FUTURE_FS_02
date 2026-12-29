@@ -43,10 +43,7 @@ export const createFollowUp = async (req, res) => {
             message: "Failed to create follow-up"
         });
     }
-};
-
-
-// GET FOLLOW-UP HISTORY FOR A LEAD
+}
 export const getFollowUps = async (req, res) => {
     try {
         const { leadId } = req.params;
@@ -55,7 +52,8 @@ export const getFollowUps = async (req, res) => {
 
         if (!lead) {
             return res.status(404).json({
-                message: "Lead not found"
+                id:leadId,
+                message:'lean not found'
             });
         }
 

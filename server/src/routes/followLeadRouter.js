@@ -1,11 +1,12 @@
 import express from 'express'
 import {createFollowUp,getFollowUps} from '../controller/folloewUpcontroller.js';
+import { authMiddleware } from '../middlewares/authMIddleware.js';
 const router = express.Router();
 
 router
-.post('/createFollowUp',createFollowUp)
+.post('/createFollowUp',authMiddleware,createFollowUp)
+.get('/getFollowUpLean/:leadId',getFollowUps)
 //.get('/all',GetAllLead)
-.get('/:id',getFollowUps)
 //.put('/update/:id',UpdateSingleLead)
 //.delete('/delete/:id',deleteLead)
     
