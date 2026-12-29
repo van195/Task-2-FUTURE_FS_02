@@ -29,17 +29,17 @@ export const LeadSchema = sequelize.define('leadSchema',
             allowNull:false
         },
         Message:{
-            type:DataTypes.STRING,
+            type:DataTypes.TEXT,
             allowNull:false
         },
         Status:{
-            type:DataTypes.STRING,
-            allowNull:false
+            type:DataTypes.ENUM('new','contacted','converted'),
+            allowNull:false,
+            defaultValue:'new'
         },
         AssignedTo:{
-            type:DataTypes.ENUM('new','contacted','converted'),
-            defaultValue:'new',
-            allowNull:false
+            type:DataTypes.INTEGER,
+            allowNull:true
         }
         
     }
