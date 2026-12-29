@@ -5,7 +5,7 @@ const router = express.Router();
 
 router
 .post('/createFollowUp',authMiddleware,createFollowUp)
-.get('/getFollowUpLean/:leadId',getFollowUps)
+.get('/getFollowUpLean/:leadId',authMiddleware,getFollowUps)
 //.get('/all',GetAllLead)
 //.put('/update/:id',UpdateSingleLead)
 //.delete('/delete/:id',deleteLead)

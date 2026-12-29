@@ -1,5 +1,6 @@
 import { LeadSchema } from "../models/Lead.js";
 import validator from 'validator';
+import { userSchema } from "../models/User.js";
 
 export const createLead = async(req,res)=>{
     const {Name,Email,Phone,Company,Subject,Message}=req.body;
@@ -84,3 +85,118 @@ export const deleteLead = async(req,res)=>{
         res.status(500).json({message:"server couldn't make it",error })
     }
 };
+
+
+export const assignLead = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { AssignedTo } = req.body;
+
+        if (!AssignedTo) {
+            return res.status(400).json({
+                message: "Staff user ID is required"
+            });
+        }
+
+        const lead = await LeadSchema.findByPk(id);
+
+        if (!lead) {
+            return res.status(404).json({
+                message: "Lead not found"
+            });
+        }
+
+        const staff = await userSchema.findByPk(AssignedTo);
+
+        if (!staff || staff.Role !== "Staff") {
+            return res.status(404).json({
+                message: "Staff member not found"
+            });
+        }
+
+        await lead.update({ AssignedTo });
+
+        return res.status(200).json({
+            message: "Lead assigned successfully",
+            lead
+        });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Failed to assign lead"
+        });
+    }
+};
+
+export const getMyLeads = async (req, res) => {
+    try {
+        const leads = await LeadSchema.findAll({
+            where: {
+                AssignedTo: req.user.Id
+            },
+            order: [["createdAt", "DESC"]]
+        });
+
+        return res.status(200).json({
+            count: leads.length,
+            leads
+        });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Failed to retrieve assigned leads"
+        });
+    }
+};
+
+export const updateLeadStatus = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { Status } = req.body;
+
+        const allowedStatuses = [
+            "new",
+            "contacted",
+            "converted"
+        ];
+
+        if (!allowedStatuses.includes(Status)) {
+            return res.status(400).json({
+                message: "Invalid lead status"
+            });
+        }
+
+        const lead = await LeadSchema.findByPk(id);
+
+        if (!lead) {
+            return res.status(404).json({
+                message: "Lead not found"
+            });
+        }
+
+        const isAdmin = req.user.Role === "Admin";
+        const isAssignedStaff = lead.AssignedTo === req.user.Id;
+
+        if (!isAdmin && !isAssignedStaff) {
+            return res.status(403).json({
+                message: "You cannot update this lead"
+            });
+        }
+
+        await lead.update({ Status });
+
+        return res.status(200).json({
+            message: "Lead status updated successfully",
+            lead
+        });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Failed to update lead status"
+        });
+    }
+};
+
