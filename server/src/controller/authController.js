@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 import generateToken from '../utiles/TokenGeneration.js';
 export const CreateUser = async(req,res)=>{
 
-  const {FName,LName,Email,Password}=req.body;
+  const {FName,LName,Email,Password,Role}=req.body;
   if(!FName || !LName || !Email || !Password) return res.status(400).json({ message: "All fields are required" });;
   try {
     const isEmail = validator.isEmail(Email);
@@ -19,7 +19,8 @@ export const CreateUser = async(req,res)=>{
         FName,
         LName,
         Email,
-        Password:hash
+        Password:hash,
+        Role:Role || 'Admin'
     });
     const TokenCreation = generateToken(create);
     res.status(201).json({

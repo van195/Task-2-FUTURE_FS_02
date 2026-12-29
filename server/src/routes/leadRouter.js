@@ -1,5 +1,5 @@
 import express from 'express'
-import {createLead, GetAllLead,GetSingleLead,deleteLead,UpdateSingleLead, getMyLeads, updateLeadStatus} from '../controller/leadController.js';
+import {createLead, GetAllLead,GetSingleLead,deleteLead,UpdateSingleLead, getMyLeads, updateLeadStatus, assignLead} from '../controller/leadController.js';
 import { authMiddleware,requireAdmin } from '../middlewares/authMIddleware.js';
 const router = express.Router();
 
