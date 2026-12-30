@@ -4,7 +4,9 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'
+import { useAuth } from '../../context/AuthContext';
 const SignUp =({type})=>{
+  const {login} = useAuth()
   const [error,setError] = useState(null)
   const [result,setResult] = useState(null)
   const [formValue, setFormValue] = useState({
@@ -25,6 +27,10 @@ const SignUp =({type})=>{
     try {
       const res = await axios.post('http://localhost:8080/api/user/createUser',formValue);
       localStorage.setItem('token', res.data.token);
+      login(
+                res.data.user,
+                res.data.token
+            );
       if(res.status = 201){
        navigate('/home');
       }
