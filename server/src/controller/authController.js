@@ -11,8 +11,8 @@ export const CreateUser = async(req,res)=>{
     const isUserExist = await userSchema.findOne({
         where:{Email}
     })
-    if(isUserExist) return res.status(403).json(' exist user found');
-    if(!isEmail) return res.status(403).json(' invalid email ');
+    if(isUserExist) return res.status(403).json({message:' exist user found'});
+    if(!isEmail) return res.status(403).json({message:' invalid email'});
     const salt = await bcrypt.genSalt(10);
     const hash = await bcrypt.hash(Password, salt);
     const create= await userSchema.create({
@@ -24,9 +24,9 @@ export const CreateUser = async(req,res)=>{
     });
     const TokenCreation = generateToken(create);
     res.status(201).json({
-      message:'created',
-      TokenCreation,
-      userName : create.FName
+      token : TokenCreation,
+      userName : create.FName,
+      Role:create.Role
     })
   } catch (error) {
     res.status(500).json(error);

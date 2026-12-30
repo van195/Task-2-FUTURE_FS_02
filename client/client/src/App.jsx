@@ -13,9 +13,9 @@ function App() {
   return (
    <BrowserRouter>
      <Routes>
-       <Route path='/' element={<Home/>} />
+       <Route path='/home' element={<Home/>} />
        <Route path='/lead' element={<Lead/>} />
-       <Route path='/sign' element={<SignUp type='register'/>} />
+       <Route path='/' element={<SignUp type='register'/>} />
        <Route path='/log_in' element={<SignUp type='log-in'/>} />
      </Routes>
    </BrowserRouter>
