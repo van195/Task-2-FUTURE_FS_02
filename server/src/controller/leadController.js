@@ -1,6 +1,7 @@
 import { LeadSchema } from "../models/Lead.js";
 import validator from 'validator';
 import { userSchema } from "../models/User.js";
+import { Op } from "sequelize";
 
 export const createLead = async(req,res)=>{
     const {Name,Email,Phone,Company,Subject,Message}=req.body;
@@ -142,6 +143,32 @@ export const getMyLeads = async (req, res) => {
             count: leads.length,
             leads
         });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Failed to retrieve assigned leads"
+        });
+    }
+};
+export const getSearchedLead = async (req, res) => {
+    const {search, status} = req.query;
+    try {
+        const where={};
+        if(search){
+            where.Name={
+                [Op.like]: `%${search}%`
+            }
+        }
+        if(status){
+            where.Status= status;
+        }
+        const leads = await LeadSchema.findAll({
+            where,
+            order: [["createdAt", "DESC"]]
+        });
+
+        return res.status(200).json(leads);
 
     } catch (error) {
         console.error(error);
