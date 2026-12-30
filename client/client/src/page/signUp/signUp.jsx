@@ -25,10 +25,25 @@ const SignUp =({type})=>{
     try {
       const res = await axios.post('http://localhost:8080/api/user/createUser',formValue);
       localStorage.setItem('token', res.data.token);
-      setResult(res);
-      //if(res.status = 201){
-      //navigate('/home');
-      //}
+      if(res.status = 201){
+       navigate('/home');
+      }
+    } catch (error) {
+      setError(
+            error.response?.data?.message ||
+            error.response?.data?.error ||
+            error.message
+        );
+    }
+     
+  }
+  const log_in=async()=>{
+    try {
+      const res = await axios.post('http://localhost:8080/api/user/logIn',formValue);
+      localStorage.setItem('token', res.data.token);
+      if(res.status = 201){
+       navigate('/home');
+      }
     } catch (error) {
       setError(
             error.response?.data?.message ||
@@ -53,9 +68,20 @@ const SignUp =({type})=>{
                    <div className="formItems">
                      {type === 'log-in' ?
                      <>
-                        <input type="email" className="theRest" placeholder='email' />
+                        <input type="email" className="theRest" placeholder='email' onChange={(e)=>{setFormValue({...formValue,Email : e.target.value})}}/>
                         <input type="password" className="theRest" placeholder='password' onChange={(e)=>{setFormValue({...formValue,Password : e.target.value})}}/>
-                        <input type="submit" className="theRest submit" value={type} />
+                        <div className="theRoleDeclaretion">
+                          <label htmlFor="">
+                            <input type="Radio" name='Role' value='Staff' checked={formValue.Role === "Staff"} onChange={(e)=>{setFormValue({...formValue,Role : e.target.value})}}/>
+                            Staff
+                          </label>
+                          <label htmlFor="">
+                            <input type="Radio" name='Role' value='Admin'checked={formValue.Role === "Admin"} onChange={(e)=>{setFormValue({...formValue,Role : e.target.value})}}/>
+                            Admin
+                          </label>
+                        </div>
+                        <button className="theRest clickHere" onClick={log_in}>{type}</button>
+
                      </>
                       :<>
                         <div className="fullname">

@@ -50,7 +50,7 @@ export const logIn = async(req,res)=>{
     const TokenCreation = generateToken(user);
     res.status(201).json({
       message:'logged in',
-      TokenCreation,
+      token:TokenCreation,
       userName : user.FName
     })
   } catch (error) {
